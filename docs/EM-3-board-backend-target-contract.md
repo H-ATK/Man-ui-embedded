@@ -2,7 +2,7 @@
 
 > 仓库：`Man-ui-embedded`（本地 `embedded系统ui库`）
 > 状态：**EM-3 设计草案，未实现、未冻结 ABI**；2026-12-19。Gate-L 未过，按 D72 不写代码。
-> 依据：`docs/EM-0-contract.md`、`docs/EM-1-canvas-displaylist-contract.md`、`docs/EM-2-hmi-widget-input-contract.md`、`C:\Users\20823\Desktop\Man-ui-embedded-开发规划清单.md`、`C:\Users\20823\Desktop\驱动库-开发规划清单.md`、`Man-driver-embedded`/`common` 规格、编辑器 26.8.3/26.8.7、ED-49/ED-50。
+> 依据：`docs/EM-0-contract.md`、`docs/EM-1-canvas-displaylist-contract.md`、`docs/EM-2-hmi-widget-input-contract.md`、`C:\Users\20823\Desktop\embedded系统ui库\docs\Man-ui-embedded-开发规划清单.md`、`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`、`Man-driver-embedded`/`common` 规格、编辑器 26.8.3/26.8.7、ED-49/ED-50。
 > 范围：只给 `embedded`、`kind=ui-embedded`；**板级 backend/目标契约**；不做桌面/合成器/多窗口/Pure 服务/AppReg；不写驱动/BSP 实现、不写 UI 实现；**目标板卡待定**。
 
 ## 1. 目标

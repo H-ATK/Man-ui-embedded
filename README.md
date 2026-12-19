@@ -1,5 +1,7 @@
 # Man-ui-embedded
 
+> **📢 2026-12-19 规划清单已入项目仓**：本仓规划在 `docs\Man-ui-embedded-开发规划清单.md`；旧 Desktop 根路径、`workspace/design/ui` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
+
 Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用的轻量显示、2D Canvas/DisplayList 与基础界面库。
 
 - **不是**应用 UI：应用/编辑器用 `H-ATK/Man-ui-application`（本地 `Man应用ui库`）。
@@ -8,7 +10,7 @@ Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用�
 
 ## 规划
 
-- 详细规划：`C:\Users\20823\Desktop\Man-ui-embedded-开发规划清单.md`（EM-0..EM-4；core/Canvas/backend/测试/预算；镜像 `workspace/design/ui/`）。
+- 详细规划：`C:\Users\20823\Desktop\embedded系统ui库\docs\Man-ui-embedded-开发规划清单.md`（EM-0..EM-4；core/Canvas/backend/测试/预算；已入项目仓 docs）。
 - EM-4 样例/验收/预算计划：`docs/EM-4-sample-acceptance-budget-plan.md`（样例/验收矩阵/预算/证据；未实现）。
 - EM-3 契约草案：`docs/EM-3-board-backend-target-contract.md`（板级 Display/Input/Time backend、BSP/驱动边界、目标矩阵；未实现/未冻结 ABI）。
 - EM-2 契约草案：`docs/EM-2-hmi-widget-input-contract.md`（基础 HMI/控件/输入/焦点/失效；未实现/未冻结 ABI）。
@@ -39,4 +41,4 @@ Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用�
 
 - 仓库：`git@gh-man-ui-embedded:H-ATK/Man-ui-embedded.git`（SSH 别名 `gh-man-ui-embedded`）；
 - 本地：`C:\Users\20823\Desktop\embedded系统ui库`；
-- 开工前读 `AGENTS.md` 与 `C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.8 驱动/UI 归属）。
+- 开工前读 `AGENTS.md` 与 `C:\Users\20823\Desktop\Man编辑器开发\设计文档\26-项目中心与五种开发模式.md`（26.8 驱动/UI 归属）。
