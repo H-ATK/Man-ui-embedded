@@ -9,6 +9,7 @@ Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用�
 ## 规划
 
 - 详细规划：`C:\Users\20823\Desktop\Man-ui-embedded-开发规划清单.md`（EM-0..EM-4；core/Canvas/backend/测试/预算；镜像 `workspace/design/ui/`）。
+- EM-0 契约草案：`docs/EM-0-contract.md`（core 数据模型/Canvas/DisplayList/backend/headless；未实现/未冻结 ABI）。
 
 ## 范围
 
