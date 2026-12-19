@@ -1,6 +1,7 @@
 # AGENTS.md — Man 嵌入式 UI 库（Man-ui-embedded）
 
 > 你在这个目录里只写 **Man 嵌入式 UI 库源码**：`C:\Users\20823\Desktop\embedded系统ui库`（GitHub `H-ATK/Man-ui-embedded`）。
+> EM-1 草案：`docs/EM-1-canvas-displaylist-contract.md`（先读；Canvas/DisplayList/裁剪/文本/图像/脏区；未实现/未冻结 ABI）。
 > EM-0 草案：`docs/EM-0-contract.md`（先读；未实现/未冻结 ABI；实现前评审 + Gate-L/目标 BSP）。
 > 详细规划：`C:\Users\20823\Desktop\Man-ui-embedded-开发规划清单.md`（先读；EM-0..EM-4、backend/测试/预算/边界）。
 > 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.8 驱动/UI 归属、26.8.7 UI 仓库）、`C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（应用 UI 部分仅作边界参考）；先读本仓库 `README.md`。
