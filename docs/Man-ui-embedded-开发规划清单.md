@@ -2,7 +2,7 @@
 
 > 位置：`C:\Users\20823\Desktop\embedded系统ui库\docs\Man-ui-embedded-开发规划清单.md`（已入项目仓 docs；旧 workspace 镜像已取消）
 > 版本：v0.1（2026-12-19，嵌入式 UI 仓建立后的第一版规划）
-> 状态：**设计/规划，未实现**；Gate-L 未过，按 D72 不写实现。
+> 状态：**设计/规划，未实现**；Gate-L/Gate-E 未过，按 D72 **不写实现**；**实现后置 Gate-E**（post-Gate-E 非阻塞并行轨道，可与 Pure 并行、不阻塞 Gate-S）。
 > 仓库：`H-ATK/Man-ui-embedded`（本地 `C:\Users\20823\Desktop\embedded系统ui库`，SSH 别名 `gh-man-ui-embedded`）。
 > 依据：编辑器 `26-项目中心与五种开发模式.md`（26.8/26.8.7，ED-49/ED-50）、UI 三仓拆分（应用/系统/嵌入式）、`Man应用ui库\docs\Man应用ui库-开发规划清单.md`（仅作应用 UI 边界参考）、`Man驱动核心库\docs\驱动库-开发规划清单.md`、`Pure系统开发\设计文档`（不由 Pure 消费）。
 > 用户决定（2026-12-19）：UI 三仓——应用 UI `Man-ui-application`、系统 UI `Man-ui-pure-system`、**嵌入式 UI `Man-ui-embedded`**；本仓只做嵌入式，不建 `Man-ui-library`，不预建 `Man-ui-core`。
@@ -13,6 +13,8 @@
 > EM-0 草案（2026-12-19）：`embedded系统ui库/docs/EM-0-contract.md`（数据模型/Canvas/DisplayList/backend/headless）；未实现、未冻结 ABI。
 
 ---
+
+> **顺序（2026-12-19 审查）**：**Gate-E 前不写实现**（只设计/契约/计划）；**Gate-E 后**进入 EM-0→EM-4；可与 Pure **并行**（非阻塞轨道），**不阻塞 Gate-S**；不依赖 Pure/App SDK；目标/BSP 就绪；按 D58 **x86 QEMU → Cortex-M → SBC**；系统 UI 在 Gate-S 后；驱动不归本仓；**不改变 D72 主环**。
 
 ## 1. 定位与边界
 
@@ -69,7 +71,7 @@ Man-ui-embedded/
   backend/          # 抽象接口：Display/Input/Timer/Flush（由 BSP/board 实现）
   mocks/            # headless/mock display/input/time（测试）
   tests/            # 单元/快照/交互/预算测试
-  examples/         # HMI 小样例（后续，不早于 Gate-L）
+  examples/         # HMI 小样例（后续，不早于 Gate-E）
   docs/             # backend 契约/内存与帧预算/控件清单
 ```
 
@@ -89,7 +91,7 @@ Man-ui-embedded/
 
 | 批次 | 内容 | 说明 |
 |---|---|---|
-| **EM-0 契约/骨架**（先） | UI core 数据模型、DisplayList/Canvas、backend 接口、mock/headless；无具体控件 | 对应 26.8 的 `ui-embedded` 类型；不写实现直到 Gate-L |
+| **EM-0 契约/骨架**（先） | UI core 数据模型、DisplayList/Canvas、backend 接口、mock/headless；无具体控件 | 对应 26.8 的 `ui-embedded` 类型；**不写实现直到 Gate-E** |
 | **EM-1 核心绘制** | 几何/事件/Clip/Canvas 2D（线/矩形/圆/文本/图像位图可选）、脏区/双缓冲；基础动画 | 与 app UI 的 U1 不共享源码；纯 core 是否共享另议 |
 | **EM-2 基础 HMI** | label/button/list/menu、简单布局、触摸/按键/编码器输入、最小文本；简单主题 token | 不做窗口管理/桌面 |
 | **EM-3 板级 backend 与目标** | 选定 MCU/SBC + 显示/触摸/按键 backend；QEMU/板级测试；内存/帧预算 | BSP 在项目/板级；本仓提供 backend trait + 示例 backend |

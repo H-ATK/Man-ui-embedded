@@ -1,5 +1,7 @@
 # AGENTS.md — Man 嵌入式 UI 库（Man-ui-embedded）
 
+> **实现顺序（2026-12-19 审查）**：**Gate-E 前不写实现**（只设计/契约/计划）；实现 **post-Gate-E**：EM-0→EM-4，可与 Pure **并行、不阻塞 Gate-S**；不依赖 Pure；目标/BSP 就绪；按 D58 x86 QEMU→Cortex-M→SBC；系统 UI 在 Gate-S 后；驱动不归本仓。详见 `docs\Man-ui-embedded-开发规划清单.md`。
+
 > **📢 2026-12-19 规划清单已入项目仓**：本仓规划在 `docs\Man-ui-embedded-开发规划清单.md`；旧 Desktop 根路径、`workspace/design/ui` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
 
 > 你在这个目录里只写 **Man 嵌入式 UI 库源码**：`C:\Users\20823\Desktop\embedded系统ui库`（GitHub `H-ATK/Man-ui-embedded`）。

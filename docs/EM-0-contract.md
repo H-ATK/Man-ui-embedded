@@ -2,6 +2,7 @@
 
 > 仓库：`Man-ui-embedded`（本地 `embedded系统ui库`）
 > 状态：**EM-0 设计草案，未实现、未冻结 ABI**；2026-12-19。Gate-L 未过，按 D72 不写代码；实现前需过 Gate-L、目标/BSP 与评审。
+> **顺序（2026-12-19 审查）**：Gate-E 前不写实现；实现后置 Gate-E（post-Gate-E 非阻塞并行轨道，可与 Pure 并行、不阻塞 Gate-S；目标/BSP；不依赖 Pure）；Gate-E 前仍只设计/契约。
 > 依据：`C:\Users\20823\Desktop\embedded系统ui库\docs\Man-ui-embedded-开发规划清单.md`、编辑器 26 章 26.8.3/26.8.7、ED-49/ED-50、`Man驱动核心库\docs\驱动库-开发规划清单.md`、UI 三仓边界。
 > 范围：只给 `embedded` 模式、`kind=ui-embedded`；不做应用 UI/系统 UI/桌面/合成器/Pure 服务/驱动/BSP；不预建 `Man-ui-core`。
 
