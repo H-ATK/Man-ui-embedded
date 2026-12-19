@@ -7,8 +7,8 @@
 > EM-1 草案：`docs/EM-1-canvas-displaylist-contract.md`（先读；Canvas/DisplayList/裁剪/文本/图像/脏区；未实现/未冻结 ABI）。
 > EM-0 草案：`docs/EM-0-contract.md`（先读；未实现/未冻结 ABI；实现前评审 + Gate-L/目标 BSP）。
 > 详细规划：`C:\Users\20823\Desktop\Man-ui-embedded-开发规划清单.md`（先读；EM-0..EM-4、backend/测试/预算/边界）。
-> 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.8 驱动/UI 归属、26.8.7 UI 仓库）、`C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（应用 UI 部分仅作边界参考）；先读本仓库 `README.md`。
-> **范围（2026-12-19 用户决定：三个 UI 库）**：应用 UI = `Man-ui-application`（`Man语言ui库`）；系统 UI = `Man-ui-pure-system`（`pure系统ui库`）；**嵌入式 UI = 本仓库**。三者互为独立仓库，不复制源码、不互相依赖、不混放。
+> 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.8 驱动/UI 归属、26.8.7 UI 仓库）、`C:\Users\20823\Desktop\Man应用ui库-开发规划清单.md`（应用 UI 部分仅作边界参考）；先读本仓库 `README.md`。
+> **范围（2026-12-19 用户决定：三个 UI 库）**：应用 UI = `Man-ui-application`（`Man应用ui库`）；系统 UI = `Man-ui-pure-system`（`pure系统ui库`）；**嵌入式 UI = 本仓库**。三者互为独立仓库，不复制源码、不互相依赖、不混放。
 
 ## 定位
 
@@ -37,7 +37,7 @@ Get-Location   # C:\Users\20823\Desktop\embedded系统ui库
 
 - 读 `README.md` 与编辑器设计文档 26 章 26.8/26.8.7；
 - 确认 `lanc`/目标工具链与嵌入式目标支持；Gate-L 未过只能写设计/契约，不写实现；
-- 记录依赖/边界；不与 `Man语言ui库`、`pure系统ui库` 混改。
+- 记录依赖/边界；不与 `Man应用ui库`、`pure系统ui库` 混改。
 
 ## 当前状态
 

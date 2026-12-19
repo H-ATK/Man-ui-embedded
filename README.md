@@ -2,7 +2,7 @@
 
 Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用的轻量显示、2D Canvas/DisplayList 与基础界面库。
 
-- **不是**应用 UI：应用/编辑器用 `H-ATK/Man-ui-application`（本地 `Man语言ui库`）。
+- **不是**应用 UI：应用/编辑器用 `H-ATK/Man-ui-application`（本地 `Man应用ui库`）。
 - **不是**系统 UI/桌面：Pure 系统 UI/桌面壳/合成器用 `H-ATK/Man-ui-pure-system`（本地 `pure系统ui库`）。
 - **不服务**驱动开发模式：驱动没有 UI；应用不直接使用驱动/MMIO。
 
