@@ -6,6 +6,10 @@ Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用�
 - **不是**系统 UI/桌面：Pure 系统 UI/桌面壳/合成器用 `H-ATK/Man-ui-pure-system`（本地 `pure系统ui库`）。
 - **不服务**驱动开发模式：驱动没有 UI；应用不直接使用驱动/MMIO。
 
+## 规划
+
+- 详细规划：`C:\Users\20823\Desktop\Man-ui-embedded-开发规划清单.md`（EM-0..EM-4；core/Canvas/backend/测试/预算；镜像 `workspace/design/ui/`）。
+
 ## 范围
 
 - 嵌入式 UI core：显示抽象、2D Canvas/DisplayList、简单控件/HMI、输入事件、文本/字体最小子集（后续按清单）；
