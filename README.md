@@ -1,2 +1,33 @@
 # Man-ui-embedded
-Man 语言嵌入式 UI 库（嵌入式开发 UI；应用 UI 见 Man-ui-application，系统 UI 见 Man-ui-pure-system）
+
+Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用的轻量显示、2D Canvas/DisplayList 与基础界面库。
+
+- **不是**应用 UI：应用/编辑器用 `H-ATK/Man-ui-application`（本地 `Man语言ui库`）。
+- **不是**系统 UI/桌面：Pure 系统 UI/桌面壳/合成器用 `H-ATK/Man-ui-pure-system`（本地 `pure系统ui库`）。
+- **不服务**驱动开发模式：驱动没有 UI；应用不直接使用驱动/MMIO。
+
+## 范围
+
+- 嵌入式 UI core：显示抽象、2D Canvas/DisplayList、简单控件/HMI、输入事件、文本/字体最小子集（后续按清单）；
+- 无桌面壳、无窗口管理器、无合成器、无 system UI/AppReg；
+- 不依赖 Pure App SDK/Host API/系统服务；不复制应用 UI 或系统 UI 源码；
+- 后端（屏幕/触摸/按键/帧缓冲）放嵌入式 BSP/board backend，core 保持 portable/no_std。
+
+## 模式与边界
+
+- 编辑器：**嵌入式开发**模式；库类型 `kind=ui-embedded`，`supported_modes=["embedded"]`；
+- **只给嵌入式**；不出现在 ISO/应用/库模式的依赖中；驱动模式不用 UI；
+- 与 `Man-ui-application` / `Man-ui-pure-system` 互不依赖；纯几何/事件/Canvas 如需共享，后续另定 `Man-ui-core`（当前未建、不预建）；
+- 应用/系统/嵌入式 UI 三仓独立 semver、独立发布；不互相复制源码。
+
+## 阶段
+
+- Gate-L **未过**：本仓库现在只有 README/AGENTS 与设计边界，**不写实现**（D72）；
+- 具体 U 编号/实现时机随编辑器与嵌入式路线确定；先设计契约、再在 Gate-L 后按语言 target/BSP 支持推进；
+- 不使用 Rust/TS/WebView 作为产品实现；核心与 UI 用 Man。
+
+## 本机
+
+- 仓库：`git@gh-man-ui-embedded:H-ATK/Man-ui-embedded.git`（SSH 别名 `gh-man-ui-embedded`）；
+- 本地：`C:\Users\20823\Desktop\embedded系统ui库`；
+- 开工前读 `AGENTS.md` 与 `C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.8 驱动/UI 归属）。

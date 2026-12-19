@@ -1,0 +1,40 @@
+# AGENTS.md — Man 嵌入式 UI 库（Man-ui-embedded）
+
+> 你在这个目录里只写 **Man 嵌入式 UI 库源码**：`C:\Users\20823\Desktop\embedded系统ui库`（GitHub `H-ATK/Man-ui-embedded`）。
+> 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.8 驱动/UI 归属、26.8.7 UI 仓库）、`C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（应用 UI 部分仅作边界参考）；先读本仓库 `README.md`。
+> **范围（2026-12-19 用户决定：三个 UI 库）**：应用 UI = `Man-ui-application`（`Man语言ui库`）；系统 UI = `Man-ui-pure-system`（`pure系统ui库`）；**嵌入式 UI = 本仓库**。三者互为独立仓库，不复制源码、不互相依赖、不混放。
+
+## 定位
+
+- **只做嵌入式 UI**：MCU/SBC/HMI 的显示抽象、2D Canvas/DisplayList、基础界面/输入、极简文本/字体；
+- **不做**：应用 UI/编辑器 UI、系统 UI/桌面壳/合成器/窗口管理、Pure App SDK/Host API/AppReg、驱动/Host API、Win32/COM；
+- 主要消费方：编辑器**嵌入式开发**模式（`kind=ui-embedded`，`supported_modes=["embedded"]`）；**ISO/应用/驱动/库模式不得消费**；
+- 驱动开发模式没有 UI；应用模式用 `Man-ui-application`；ISO 模式用 `Man-ui-pure-system`。
+
+## 硬规则
+
+1. **只用 Man 写产品核心与 UI**；Rust/TS/WebView 只允许一次性 prototype，不得进入 UI 核心/发布包；最终 UI 必须 Man。
+2. **core 可移植/no_std**：不依赖 OS、文件、线程、窗口句柄；屏幕/触摸/按键/帧缓冲放 BSP/board backend；不隐藏分配/线程/锁；事件循环由调用方驱动。
+3. **不复制、不依赖其他 UI 仓**：应用 UI、系统 UI 源码不进本仓库；纯几何/事件/Canvas 如需共享，等 `Man-ui-core` 另行决定（当前未建、不预建）。
+4. **不越界到系统/应用/驱动**：不写内核/驱动/BSP 启动/系统服务/Pure Host API；需要板级支持时按嵌入式项目/BSP 边界对接。
+5. **格式/接口**：UI core 的 public API、内存/帧预算、输入模型、后端契约先设计再实现；缺语言能力登记到对应设计文档，不用 Rust/脚本绕过。
+6. **阶段纪律（D72）**：Gate-L 未过，不写实现；本仓库当前只有文档/骨架；实现随编辑器与嵌入式 target/BSP 支持推进；无版本发布、不宣称可用。
+7. **不预建/不靠空壳**：不使用 `Man-ui-library`；不把应用/系统 UI 改名/复制到本仓库；`Man-ui-core` 只在有真实共享需求后另建。
+8. **工作环境**：非项目文件放 `C:\Users\20823\Desktop\Man本地文件\`；临时测试脚本/孤儿进程按主 AGENTS 规则收尾（只清自己启动的进程，不按名全局杀）。
+9. **GitHub**：SSH 别名 `gh-man-ui-embedded`（deploy key 写权限）；改完只 `git add` 自己文件、提交/推送 `main`；不 force push、不重新 init、不改 remote；不提交产物/缓存/密钥/临时文件。
+
+## 开工前
+
+```powershell
+Get-Location   # C:\Users\20823\Desktop\embedded系统ui库
+```
+
+- 读 `README.md` 与编辑器设计文档 26 章 26.8/26.8.7；
+- 确认 `lanc`/目标工具链与嵌入式目标支持；Gate-L 未过只能写设计/契约，不写实现；
+- 记录依赖/边界；不与 `Man语言ui库`、`pure系统ui库` 混改。
+
+## 当前状态
+
+- 仓库初始化（README/AGENTS）；**无实现、无 UI 架构/规划**；
+- 待补：嵌入式 UI 规划（显示/Canvas/HMI、后端契约、目标/内存预算、验收）；等用户/路线确定；
+- 三 UI 库分工：`Man-ui-application`（app）、`Man-ui-pure-system`（iso）、`Man-ui-embedded`（embedded）。
