@@ -159,10 +159,3 @@ Man-ui-embedded/
 
 > 本规划只定结构与边界；不改变 D72；不写实现；不宣称可用/发布。驱动库见 `驱动核心库\docs\驱动库-开发规划清单.md`；三 UI 仓见 26.8.7/ED-50。
 
-## 附：D98/D99 嵌入式 UI 库发布包与验证（2026-12-22 用户批准；规划）
-
-- 嵌入式 UI 库发布物 = **单文件 `.manpkg`**（kind=ui-embedded，`supported_modes` 仅 embedded；源码/IR + 可选目标静态对象 + manifest/签名/SBOM）；**不是文件夹、不是 `.so`**；静态链接进嵌入式固件；后端/屏幕/触摸/按键仍归 BSP/board backend，不混入 UI 包。
-- 源码仓存源码/契约/规划；构建产物/`.manpkg` 不提交；`.manpkg` 发 Releases/registry；开发期 `dev-latest`（D52 不打 tag），正式后 semver；单文件便于保存/离线；当前只有契约/规划，无实现/包。
-- 消费：嵌入式项目依赖页选择 `.manpkg`；D97 过滤（仅 embedded、目标能力/BSP/`requires`）；`mans.lock` 固定；静态编译/链接进固件；不加载 `.so`；不复制源码；不得用于 ISO/应用/库/驱动模式。
-- 验证（D99）：签名/哈希/发布者；manifest 签名；**整包内容**（所有模块/依赖/预编译对象，不只样例/被调用函数）在 embedded+目标 profile 下验证；禁止 app/系统 UI/Pure App SDK/host std/宿主 OS API/宿主 libc/CRT/`.so`/未声明对象/混合产物；预编译对象符号/ABI/target/指针宽度/CPU/endian 检查；递归依赖；C/asm/unsafe/Cap/MMIO/IRQ 审计；编译器/链接器/包管理器/CI 一致；失败 fail-closed；“跑一遍/样例”仅补充，不证明支持/安全。
-- D95 烧录只烧目标确认的固件；不把 `.manpkg` 当固件/镜像；D98/D99 不是 Gate-L/Gate-E must、不新开 Gate；按 GAP-09/11/12/22、GL-08、D97 与 post-Gate-E 阶段落地；当前未实现。
