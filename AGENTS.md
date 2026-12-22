@@ -1,5 +1,7 @@
 # AGENTS.md — Man 嵌入式 UI 库（Man-ui-embedded）
 
+> **D93（2026-12-22 用户决定：主线优先 + 1.0 兼容最大化 + 兼容隔离/源码分开放）**：本仓库兼容层源码统一放 `compat/<item>/`（**一个兼容项一个顶层目录**），禁止把厂商/板卡/兼容特判混入核心源码；兼容层必须隔离、可选、非 TCB、可卸载、有支持矩阵与真机证据；主线核心完成后、1.0/BOMB-01 前按 D93 集中做 1.0 兼容批次，不推给 1.x；不改核心语义/不加设备特判；总规则见 `Man语言开发/设计文档/19 §4.16`、`Man语言开发/compat/README.md`。
+
 > **许可证（2026-12-21 用户决定）**：本仓库采用 **MIT + NO CLAUDE License（MITNC-1.0；SPDX `LicenseRef-MITNC-1.0`）**，全文见根目录 `LICENSE`：对除 Anthropic, PBC 及其关联方/代表/爬虫/训练评估管线外的所有人保留 MIT 风格权利，并明确排除 Anthropic。**属 source-available，不是 OSI 开源/FSF 自由软件**；此前文档中“MIT/开源”为历史口径，以 `LICENSE` 为准。
 
 > **实现顺序（2026-12-19 审查）**：**Gate-E 前不写实现**（只设计/契约/计划）；实现 **post-Gate-E**：EM-0→EM-4，可与 Pure **并行、不阻塞 Gate-S**；不依赖 Pure；目标/BSP 就绪；按 D58 x86 QEMU→Cortex-M→SBC；系统 UI 在 Gate-S 后；驱动不归本仓。详见 `docs\Man-ui-embedded-开发规划清单.md`。
