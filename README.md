@@ -55,3 +55,8 @@ Man 语言的**嵌入式 UI 库**：给嵌入式开发（MCU / SBC / HMI）用�
 - SPDX 标识：`LicenseRef-MITNC-1.0`
 - **性质：source-available，不是 OSI 开源许可证，也不是 FSF 自由软件；GitHub 会显示为 `Other` / custom。**
 - 官方许可证来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)
+
+## D98/D99 库包与验证（2026-12-22 用户批准；规划）
+
+- 本仓库最终发布为**单文件 `.manpkg`**（源码/IR + 可选目标静态对象 + manifest/签名/SBOM；不是文件夹/通用 `.so`；静态链接；源码仓不提交构建产物；发 Releases/registry）。
+- 安装/编译/链接前按 D99 全量验证（签名/哈希/整包内容/符号/ABI/target/模式/禁用 API/宿主 libc/CRT/动态库）；编辑器只是前端，包管理器/编译器/链接器/CI 同规则；跑测试仅补充。当前只有文档/规划，无实现/包；详见语言 19 §4.21/§4.22、编辑器 26.11。
